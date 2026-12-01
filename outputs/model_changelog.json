@@ -1,0 +1,87 @@
+[
+ {
+  "version": "v1",
+  "by": "ModelSpec",
+  "change": "Initial benchmark specification"
+ },
+ {
+  "version": "v2",
+  "by": "Validator+BrandTeam",
+  "change": {
+   "op": "add_control",
+   "variable": "search_interest"
+  }
+ },
+ {
+  "version": "v2",
+  "by": "Validator+BrandTeam",
+  "change": {
+   "op": "add_event_dummy",
+   "brand": "SilkRoot",
+   "channel": "E-Commerce",
+   "start": "2025-05-05",
+   "end": "2025-05-26",
+   "label": "stock-out"
+  }
+ },
+ {
+  "version": "v2",
+  "by": "Validator+BrandTeam",
+  "change": {
+   "op": "set_prior",
+   "brand": "CrunchBite",
+   "media": "Digital Video",
+   "roi_mean": 1.05,
+   "roi_sd": 0.122,
+   "source": "geo-lift experiment"
+  }
+ },
+ {
+  "version": "v3",
+  "by": "Validator+BrandTeam",
+  "change": {
+   "brand": "GlowUp",
+   "media": "Paid Search",
+   "op": "set_prior",
+   "roi_mean": 2.0,
+   "roi_sd": 0.5,
+   "source": "validator: benchmark, un-pooled"
+  }
+ },
+ {
+  "version": "v3",
+  "by": "Validator+BrandTeam",
+  "change": {
+   "brand": "SilkRoot",
+   "media": "Paid Search",
+   "op": "set_prior",
+   "roi_mean": 2.0,
+   "roi_sd": 0.5,
+   "source": "validator: benchmark, un-pooled"
+  }
+ },
+ {
+  "version": "v3",
+  "by": "Validator+BrandTeam",
+  "change": {
+   "brand": "CrunchBite",
+   "media": "Paid Search",
+   "op": "set_prior",
+   "roi_mean": 2.0,
+   "roi_sd": 0.5,
+   "source": "validator: benchmark, un-pooled"
+  }
+ },
+ {
+  "version": "v3",
+  "by": "Validator+BrandTeam",
+  "change": {
+   "brand": "PureSip",
+   "media": "Paid Search",
+   "op": "set_prior",
+   "roi_mean": 2.0,
+   "roi_sd": 0.5,
+   "source": "validator: benchmark, un-pooled"
+  }
+ }
+]

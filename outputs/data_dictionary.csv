@@ -1,0 +1,10 @@
+field,definition,lineage
+units,Sell-out units (GT converted from cases),retail feed + distributor DMS
+revenue,Sell-out value $,retail feed + distributor DMS
+net_price,Average net price paid $/unit,price_promo (gaps imputed from value/volume)
+price_index,Regular (pre-promo) price vs 2023 average,derived
+promo_depth,Average promo discount (0-1),price_promo
+distribution,Weighted distribution % (monthly -> weekly interpolated),distribution_monthly
+festive,"Festive-season flag (ISO weeks 44-46, 51-52)",calendar
+search_interest,Organic brand search index (demand proxy),brand_search_interest
+<media>,"Weekly media spend $ by brand (umbrella split, credit notes netted)",agency files

@@ -1,0 +1,16 @@
+id,check,source,severity,evidence,fix,rows,decision
+DQ01,Duplicate rows,distributor_GT,high,9 exact duplicate brand-channel-weeks (re-sent file),drop_exact_duplicates,9,auto-applied
+DQ02,Inconsistent week definition,all sales,high,"week anchors differ: {'E-Commerce': 'Sunday', 'General Trade': 'Monday', 'Modern Trade': 'Saturday'}",align_week_to_monday,1878,auto-applied
+DQ03,Daily grain,agency_digital,medium,digital spend is daily; model grain is ISO week,aggregate_daily_to_weekly,17478,auto-applied
+DQ04,Monthly grain,distribution,medium,weighted distribution is monthly,interpolate_monthly_to_weekly,432,auto-applied
+DQ05,Unit-of-measure mismatch,distributor_GT,high,CrunchBite: GT implied price/unit is 22.5x MT/ECOM; case pack master = 24 -> volume is in CASES,convert_cases_to_units,156,auto-applied
+DQ06,Unit-of-measure mismatch,distributor_GT,high,GlowUp: GT implied price/unit is 11.2x MT/ECOM; case pack master = 12 -> volume is in CASES,convert_cases_to_units,158,auto-applied
+DQ07,Unit-of-measure mismatch,distributor_GT,high,PureSip: GT implied price/unit is 11.5x MT/ECOM; case pack master = 12 -> volume is in CASES,convert_cases_to_units,159,auto-applied
+DQ08,Unit-of-measure mismatch,distributor_GT,high,SilkRoot: GT implied price/unit is 11.5x MT/ECOM; case pack master = 12 -> volume is in CASES,convert_cases_to_units,157,auto-applied
+DQ09,Scale mismatch,agency_traditional,high,"median weekly TV/OOH spend 24 vs digital 173,049; column header 'Spend_000'",scale_thousands,1404,auto-applied
+DQ10,Missing weeks,distributor_GT,high,CrunchBite/General Trade: 3 weeks missing (2024-02-26 .. 2024-03-11) - distributor outage,impute_from_sister_channels,3,approve
+DQ11,Order-of-magnitude outlier,retail_feed,high,GlowUp/Modern Trade week 2024-05-06: volume 10.3x local median (value consistent) -> fat-finger,correct_order_of_magnitude,1,approve
+DQ12,Sustained anomaly,retail_feed,medium,SilkRoot/E-Commerce: 4 consecutive weeks at 45% of local level from 2025-05-05 - real event or data error?,keep_and_flag_event,4,keep data unchanged; flag for brand team
+DQ13,Negative spend,agency_digital,low,6 rows with '_CREDITNOTE' campaigns,net_credit_notes,6,auto-applied
+DQ14,Invalid price,price_promo,medium,5 zero/missing prices,impute_price_from_sales,5,auto-applied
+DQ15,Umbrella spend,agency_traditional,high,156 weeks of 'HairCare Masterbrand' TV ($11.1M); split by each brand's share of direct TV weight that week (fallback: value-sales share),split_umbrella_spend,156,auto-applied

@@ -1,0 +1,1031 @@
+[
+ {
+  "agent": "Profiler",
+  "kind": "plan",
+  "message": "Scan data/raw, profile each file, classify its role and grain",
+  "data": {},
+  "ts": 1796061626.7383966
+ },
+ {
+  "agent": "Profiler",
+  "kind": "tool",
+  "message": "brand_search_interest.csv: role=demand_proxy, rows=624, grain=weekly, anchors=['Monday']",
+  "data": {},
+  "ts": 1796061626.7465918
+ },
+ {
+  "agent": "Profiler",
+  "kind": "tool",
+  "message": "distribution_monthly.csv: role=distribution, rows=432, grain=monthly",
+  "data": {},
+  "ts": 1796061626.75153
+ },
+ {
+  "agent": "Profiler",
+  "kind": "tool",
+  "message": "master_case_pack.csv: role=master_data, rows=4, grain=n/a",
+  "data": {},
+  "ts": 1796061626.7533956
+ },
+ {
+  "agent": "Profiler",
+  "kind": "tool",
+  "message": "media_agency_digital_daily.csv: role=media, rows=17478, grain=daily",
+  "data": {},
+  "ts": 1796061626.770474
+ },
+ {
+  "agent": "Profiler",
+  "kind": "tool",
+  "message": "media_agency_traditional.csv: role=media, rows=1404, grain=weekly, anchors=['Monday']",
+  "data": {},
+  "ts": 1796061626.7760231
+ },
+ {
+  "agent": "Profiler",
+  "kind": "tool",
+  "message": "price_promo.csv: role=price_promo, rows=1872, grain=weekly, anchors=['Monday']",
+  "data": {},
+  "ts": 1796061626.7817242
+ },
+ {
+  "agent": "Profiler",
+  "kind": "tool",
+  "message": "sales_distributor_GT.csv: role=sales, rows=630, grain=weekly, anchors=['Monday']",
+  "data": {},
+  "ts": 1796061626.7893429
+ },
+ {
+  "agent": "Profiler",
+  "kind": "tool",
+  "message": "sales_retail_feed.csv: role=sales, rows=1248, grain=weekly, anchors=['Saturday', 'Sunday']",
+  "data": {},
+  "ts": 1796061626.79474
+ },
+ {
+  "agent": "SchemaMapper",
+  "kind": "plan",
+  "message": "Collect distinct brand / channel / media labels across all sources and map to taxonomy",
+  "data": {},
+  "ts": 1796061626.794765
+ },
+ {
+  "agent": "SchemaMapper",
+  "kind": "hitl",
+  "message": "ASK: Map 'CRNCH' -> 'CrunchBite'? (conf 0.82, fuzzy / abbreviation match)",
+  "data": {
+   "proposal": {
+    "raw": "CRNCH",
+    "canonical": "CrunchBite"
+   },
+   "answer": "approve"
+  },
+  "ts": 1796061626.8606212
+ },
+ {
+  "agent": "SchemaMapper",
+  "kind": "hitl",
+  "message": "ASK: 'HairCare Masterbrand' is not a single brand. Allocate its spend to member brands by weekly value-sales share?",
+  "data": {
+   "proposal": {
+    "rule": "weekly value-share split",
+    "members": [
+     "GlowUp",
+     "SilkRoot"
+    ]
+   },
+   "answer": "approve"
+  },
+  "ts": 1796061626.860656
+ },
+ {
+  "agent": "SchemaMapper",
+  "kind": "hitl",
+  "message": "ASK: Map 'PSIP' -> 'PureSip'? (conf 0.84, fuzzy / abbreviation match)",
+  "data": {
+   "proposal": {
+    "raw": "PSIP",
+    "canonical": "PureSip"
+   },
+   "answer": "approve"
+  },
+  "ts": 1796061626.860665
+ },
+ {
+  "agent": "SchemaMapper",
+  "kind": "decision",
+  "message": "brand: 21 raw values -> 5 canonical (18 auto-mapped, 3 escalated)",
+  "data": {
+   "mapping": {
+    "CRNCH": "CrunchBite",
+    "CRUNCH BITE": "CrunchBite",
+    "CRUNCHBITE": "CrunchBite",
+    "CrunchBite": "CrunchBite",
+    "Crunchbite Masala": "CrunchBite",
+    "GLOW UP": "GlowUp",
+    "GLOWUP": "GlowUp",
+    "GLWUP": "GlowUp",
+    "GlowUp": "GlowUp",
+    "Glowup 200ml": "GlowUp",
+    "HairCare Masterbrand": "__UMBRELLA__",
+    "PSIP": "PureSip",
+    "PURE SIP": "PureSip",
+    "PURESIP": "PureSip",
+    "PureSip": "PureSip",
+    "Puresip Mango": "PureSip",
+    "SILK ROOT": "SilkRoot",
+    "SILKROOT": "SilkRoot",
+    "SLKRT": "SilkRoot",
+    "Silk-Root": "SilkRoot",
+    "SilkRoot": "SilkRoot"
+   }
+  },
+  "ts": 1796061626.860681
+ },
+ {
+  "agent": "SchemaMapper",
+  "kind": "decision",
+  "message": "channel: 7 raw values -> 3 canonical (7 auto-mapped, 0 escalated)",
+  "data": {
+   "mapping": {
+    "E-Com": "E-Commerce",
+    "E-Commerce": "E-Commerce",
+    "ECOM": "E-Commerce",
+    "General Trade": "General Trade",
+    "MT": "Modern Trade",
+    "Mod Trade": "Modern Trade",
+    "Modern Trade": "Modern Trade"
+   }
+  },
+  "ts": 1796061626.860726
+ },
+ {
+  "agent": "SchemaMapper",
+  "kind": "decision",
+  "message": "media: 9 raw values -> 6 canonical (9 auto-mapped, 0 escalated)",
+  "data": {
+   "mapping": {
+    "Amazon Ads": "Retail Media",
+    "Facebook": "Social",
+    "Google Ads - Search": "Paid Search",
+    "Hotstar": "Digital Video",
+    "Instagram": "Social",
+    "Outdoor": "OOH",
+    "Television": "TV",
+    "Walmart Connect": "Retail Media",
+    "YouTube": "Digital Video"
+   }
+  },
+  "ts": 1796061626.8609495
+ },
+ {
+  "agent": "DataQuality",
+  "kind": "plan",
+  "message": "Run check library: duplicates, calendar, grain, units, scale, gaps, outliers, negatives, prices",
+  "data": {},
+  "ts": 1796061626.8990457
+ },
+ {
+  "agent": "DataQuality",
+  "kind": "finding",
+  "message": "DQ01 [high] Duplicate rows (distributor_GT): 9 exact duplicate brand-channel-weeks (re-sent file) -> drop_exact_duplicates [auto-applied]",
+  "data": {},
+  "ts": 1796061626.9002106
+ },
+ {
+  "agent": "DataQuality",
+  "kind": "finding",
+  "message": "DQ02 [high] Inconsistent week definition (all sales): week anchors differ: {'E-Commerce': 'Sunday', 'General Trade': 'Monday', 'Modern Trade': 'Saturday'} -> align_week_to_monday [auto-applied]",
+  "data": {},
+  "ts": 1796061626.9031432
+ },
+ {
+  "agent": "DataQuality",
+  "kind": "finding",
+  "message": "DQ03 [medium] Daily grain (agency_digital): digital spend is daily; model grain is ISO week -> aggregate_daily_to_weekly [auto-applied]",
+  "data": {},
+  "ts": 1796061626.904055
+ },
+ {
+  "agent": "DataQuality",
+  "kind": "finding",
+  "message": "DQ04 [medium] Monthly grain (distribution): weighted distribution is monthly -> interpolate_monthly_to_weekly [auto-applied]",
+  "data": {},
+  "ts": 1796061626.904072
+ },
+ {
+  "agent": "DataQuality",
+  "kind": "finding",
+  "message": "DQ05 [high] Unit-of-measure mismatch (distributor_GT): CrunchBite: GT implied price/unit is 22.5x MT/ECOM; case pack master = 24 -> volume is in CASES -> convert_cases_to_units [auto-applied]",
+  "data": {},
+  "ts": 1796061626.9086118
+ },
+ {
+  "agent": "DataQuality",
+  "kind": "finding",
+  "message": "DQ06 [high] Unit-of-measure mismatch (distributor_GT): GlowUp: GT implied price/unit is 11.2x MT/ECOM; case pack master = 12 -> volume is in CASES -> convert_cases_to_units [auto-applied]",
+  "data": {},
+  "ts": 1796061626.9092565
+ },
+ {
+  "agent": "DataQuality",
+  "kind": "finding",
+  "message": "DQ07 [high] Unit-of-measure mismatch (distributor_GT): PureSip: GT implied price/unit is 11.5x MT/ECOM; case pack master = 12 -> volume is in CASES -> convert_cases_to_units [auto-applied]",
+  "data": {},
+  "ts": 1796061626.9098
+ },
+ {
+  "agent": "DataQuality",
+  "kind": "finding",
+  "message": "DQ08 [high] Unit-of-measure mismatch (distributor_GT): SilkRoot: GT implied price/unit is 11.5x MT/ECOM; case pack master = 12 -> volume is in CASES -> convert_cases_to_units [auto-applied]",
+  "data": {},
+  "ts": 1796061626.9104013
+ },
+ {
+  "agent": "DataQuality",
+  "kind": "finding",
+  "message": "DQ09 [high] Scale mismatch (agency_traditional): median weekly TV/OOH spend 24 vs digital 173,049; column header 'Spend_000' -> scale_thousands [auto-applied]",
+  "data": {},
+  "ts": 1796061626.9167457
+ },
+ {
+  "agent": "DataQuality",
+  "kind": "hitl",
+  "message": "ASK: Missing weeks: CrunchBite/General Trade: 3 weeks missing (2024-02-26 .. 2024-03-11) - distributor outage. Proposed: impute_from_sister_channels",
+  "data": {
+   "proposal": {
+    "fix": "impute_from_sister_channels"
+   },
+   "answer": "approve"
+  },
+  "ts": 1796061626.9224615
+ },
+ {
+  "agent": "DataQuality",
+  "kind": "finding",
+  "message": "DQ10 [high] Missing weeks (distributor_GT): CrunchBite/General Trade: 3 weeks missing (2024-02-26 .. 2024-03-11) - distributor outage -> impute_from_sister_channels [approve]",
+  "data": {},
+  "ts": 1796061626.9224963
+ },
+ {
+  "agent": "DataQuality",
+  "kind": "hitl",
+  "message": "ASK: Order-of-magnitude outlier: GlowUp/Modern Trade week 2024-05-06: volume 10.3x local median (value consistent) -> fat-finger. Proposed: correct_order_of_magnitude",
+  "data": {
+   "proposal": {
+    "fix": "correct_order_of_magnitude"
+   },
+   "answer": "approve"
+  },
+  "ts": 1796061626.9269848
+ },
+ {
+  "agent": "DataQuality",
+  "kind": "finding",
+  "message": "DQ11 [high] Order-of-magnitude outlier (retail_feed): GlowUp/Modern Trade week 2024-05-06: volume 10.3x local median (value consistent) -> fat-finger -> correct_order_of_magnitude [approve]",
+  "data": {},
+  "ts": 1796061626.9270072
+ },
+ {
+  "agent": "DataQuality",
+  "kind": "hitl",
+  "message": "ASK: Sustained anomaly: SilkRoot/E-Commerce: 4 consecutive weeks at 45% of local level from 2025-05-05 - real event or data error?. Proposed: keep_and_flag_event",
+  "data": {
+   "proposal": {
+    "fix": "keep_and_flag_event"
+   },
+   "answer": "keep data unchanged; flag for brand team"
+  },
+  "ts": 1796061626.9281168
+ },
+ {
+  "agent": "DataQuality",
+  "kind": "finding",
+  "message": "DQ12 [medium] Sustained anomaly (retail_feed): SilkRoot/E-Commerce: 4 consecutive weeks at 45% of local level from 2025-05-05 - real event or data error? -> keep_and_flag_event [keep data unchanged; flag for brand team]",
+  "data": {},
+  "ts": 1796061626.9281316
+ },
+ {
+  "agent": "DataQuality",
+  "kind": "finding",
+  "message": "DQ13 [low] Negative spend (agency_digital): 6 rows with '_CREDITNOTE' campaigns -> net_credit_notes [auto-applied]",
+  "data": {},
+  "ts": 1796061626.9291394
+ },
+ {
+  "agent": "DataQuality",
+  "kind": "finding",
+  "message": "DQ14 [medium] Invalid price (price_promo): 5 zero/missing prices -> impute_price_from_sales [auto-applied]",
+  "data": {},
+  "ts": 1796061626.929374
+ },
+ {
+  "agent": "DataQuality",
+  "kind": "finding",
+  "message": "DQ15 [high] Umbrella spend (agency_traditional): 156 weeks of 'HairCare Masterbrand' TV ($11.1M); split by each brand's share of direct TV weight that week (fallback: value-sales share) -> split_umbrella_spend [auto-applied]",
+  "data": {},
+  "ts": 1796061626.9305058
+ },
+ {
+  "agent": "Harmonizer",
+  "kind": "plan",
+  "message": "Execute 14 approved fixes; record lineage",
+  "data": {},
+  "ts": 1796061626.9305978
+ },
+ {
+  "agent": "Harmonizer",
+  "kind": "result",
+  "message": "Harmonised: sales 1872 rows (brand x channel x week), media 624 rows, 3 imputed weeks",
+  "data": {},
+  "ts": 1796061627.006701
+ },
+ {
+  "agent": "FeatureBuilder",
+  "kind": "plan",
+  "message": "Join sources at brand x channel x week, engineer controls, reconcile, publish ADS",
+  "data": {},
+  "ts": 1796061627.0074444
+ },
+ {
+  "agent": "FeatureBuilder",
+  "kind": "tool",
+  "message": "ADS: 1872 rows = 4 brands x 3 channels x 156 weeks; completeness 100.0%",
+  "data": {},
+  "ts": 1796061627.0187984
+ },
+ {
+  "agent": "FeatureBuilder",
+  "kind": "result",
+  "message": "Reconciliation vs ground truth: units error 0.03%, spend error 0.01%",
+  "data": {},
+  "ts": 1796061627.0323665
+ },
+ {
+  "agent": "ModelSpec",
+  "kind": "plan",
+  "message": "Propose v1 spec: hierarchy, controls, media restrictions, priors from benchmark library",
+  "data": {},
+  "ts": 1796061627.0326233
+ },
+ {
+  "agent": "ModelSpec",
+  "kind": "decision",
+  "message": "Hierarchy: Benchmark > Category > Brand > Brand x Sales channel; partial pooling of media ROI",
+  "data": {},
+  "ts": 1796061627.0326343
+ },
+ {
+  "agent": "ModelSpec",
+  "kind": "decision",
+  "message": "Controls: trend, 2-harmonic seasonality, festive flag, regular-price index, promo depth, distribution",
+  "data": {},
+  "ts": 1796061627.03264
+ },
+ {
+  "agent": "ModelSpec",
+  "kind": "decision",
+  "message": "Retail Media restricted to E-Commerce equation (on-platform ads cannot drive offline shelves)",
+  "data": {},
+  "ts": 1796061627.0326421
+ },
+ {
+  "agent": "ModelSpec",
+  "kind": "decision",
+  "message": "Priors in ROI space from benchmark library; adstock/saturation searched inside benchmark ranges",
+  "data": {},
+  "ts": 1796061627.0326436
+ },
+ {
+  "agent": "ModelSpec",
+  "kind": "finding",
+  "message": "Demand proxy (brand search interest) available - held as candidate control; v1 is the benchmark spec, validator decides on evidence",
+  "data": {},
+  "ts": 1796061627.0326476
+ },
+ {
+  "agent": "ModelSpec",
+  "kind": "finding",
+  "message": "Open DQ item DQ12 carried into modelling: SilkRoot/E-Commerce: 4 consecutive weeks at 45% of local level from 2025-05-05 - real event or data error?",
+  "data": {},
+  "ts": 1796061627.0326574
+ },
+ {
+  "agent": "ModelEngine",
+  "kind": "tool",
+  "message": "GlowUp: hyper-parameters searched (6 media x 42 grid x 2 passes)",
+  "data": {},
+  "ts": 1796061630.8759918
+ },
+ {
+  "agent": "ModelEngine",
+  "kind": "tool",
+  "message": "SilkRoot: hyper-parameters searched (6 media x 42 grid x 2 passes)",
+  "data": {},
+  "ts": 1796061634.7100673
+ },
+ {
+  "agent": "ModelEngine",
+  "kind": "tool",
+  "message": "CrunchBite: hyper-parameters searched (6 media x 42 grid x 2 passes)",
+  "data": {},
+  "ts": 1796061638.4001539
+ },
+ {
+  "agent": "ModelEngine",
+  "kind": "tool",
+  "message": "PureSip: hyper-parameters searched (6 media x 42 grid x 2 passes)",
+  "data": {},
+  "ts": 1796061641.9861994
+ },
+ {
+  "agent": "ModelEngine",
+  "kind": "tool",
+  "message": "Pooled fit complete (3 empirical-Bayes iterations, 40 bootstrap draws)",
+  "data": {},
+  "ts": 1796061643.3193126
+ },
+ {
+  "agent": "Validator",
+  "kind": "plan",
+  "message": "Validate v1: fit, residuals, ROI guardrails, identifiability, uncertainty",
+  "data": {},
+  "ts": 1796061643.319384
+ },
+ {
+  "agent": "Validator",
+  "kind": "finding",
+  "message": "[RED] Poor fit / structured residuals - SilkRoot / E-Commerce: R2=0.62, DW=0.69, worst residuals 2025-05-05..2025-05-26; matches open data item DQ12 -> ask_business",
+  "data": {},
+  "ts": 1796061643.3520448
+ },
+ {
+  "agent": "Validator",
+  "kind": "finding",
+  "message": "[RED] ROI outside guardrail - GlowUp / Paid Search: ROI 10.46 vs guardrail 0.5-3.5; search spend correlates r=0.79 with organic search interest -> spend follows demand (endogeneity) -> add_control",
+  "data": {},
+  "ts": 1796061643.3534703
+ },
+ {
+  "agent": "Validator",
+  "kind": "finding",
+  "message": "[RED] ROI outside guardrail - SilkRoot / Paid Search: ROI 12.83 vs guardrail 0.5-3.5; search spend correlates r=0.85 with organic search interest -> spend follows demand (endogeneity) -> add_control",
+  "data": {},
+  "ts": 1796061643.35426
+ },
+ {
+  "agent": "Validator",
+  "kind": "finding",
+  "message": "[RED] ROI outside guardrail - CrunchBite / Paid Search: ROI 15.92 vs guardrail 0.5-3.5; search spend correlates r=0.87 with organic search interest -> spend follows demand (endogeneity) -> add_control",
+  "data": {},
+  "ts": 1796061643.3549986
+ },
+ {
+  "agent": "Validator",
+  "kind": "finding",
+  "message": "[RED] ROI outside guardrail - PureSip / Paid Search: ROI 16.30 vs guardrail 0.5-3.5; search spend correlates r=0.83 with organic search interest -> spend follows demand (endogeneity) -> add_control",
+  "data": {},
+  "ts": 1796061643.3557377
+ },
+ {
+  "agent": "Validator",
+  "kind": "finding",
+  "message": "[AMBER] Collinear media - CrunchBite / TV + Digital Video: r=0.98: always flighted together, split between them is prior-driven -> ask_business",
+  "data": {},
+  "ts": 1796061643.3573842
+ },
+ {
+  "agent": "Validator",
+  "kind": "result",
+  "message": "v1: 5 red, 1 amber flags; median R2 0.949, median OOS MAPE 2.8%",
+  "data": {},
+  "ts": 1796061643.358306
+ },
+ {
+  "agent": "Validator",
+  "kind": "hitl",
+  "message": "ASK: Apply 1 statistical fix(es) to v1?",
+  "data": {
+   "proposal": [
+    {
+     "op": "add_control",
+     "variable": "search_interest"
+    }
+   ],
+   "answer": "approve"
+  },
+  "ts": 1796061643.358374
+ },
+ {
+  "agent": "BrandTeam",
+  "kind": "hitl",
+  "message": "(SilkRoot / E-Commerce) Yes - SilkRoot had an Amazon stock-out on E-Commerce from 2025-05-05 to 2025-05-26. Treat it as a stock-out event.",
+  "data": {},
+  "ts": 1796061643.3583841
+ },
+ {
+  "agent": "Feedback",
+  "kind": "plan",
+  "message": "Interpret business feedback: \"Yes - SilkRoot had an Amazon stock-out on E-Commerce from 2025-05-05 to 2025-05-26. Treat it as a stock-out event.\"",
+  "data": {},
+  "ts": 1796061643.3583913
+ },
+ {
+  "agent": "BrandTeam",
+  "kind": "hitl",
+  "message": "(CrunchBite / TV + Digital Video) We ran a geo-lift test on CrunchBite Digital Video in 2025: ROI 1.05 (90% CI 0.85 - 1.25).",
+  "data": {},
+  "ts": 1796061643.3585093
+ },
+ {
+  "agent": "Feedback",
+  "kind": "plan",
+  "message": "Interpret business feedback: \"We ran a geo-lift test on CrunchBite Digital Video in 2025: ROI 1.05 (90% CI 0.85 - 1.25).\"",
+  "data": {},
+  "ts": 1796061643.3585136
+ },
+ {
+  "agent": "Feedback",
+  "kind": "decision",
+  "message": "v2 <- {'op': 'add_control', 'variable': 'search_interest'}",
+  "data": {},
+  "ts": 1796061643.3585815
+ },
+ {
+  "agent": "Feedback",
+  "kind": "decision",
+  "message": "v2 <- {'op': 'add_event_dummy', 'brand': 'SilkRoot', 'channel': 'E-Commerce', 'start': '2025-05-05', 'end': '2025-05-26', 'label': 'stock-out'}",
+  "data": {},
+  "ts": 1796061643.3585882
+ },
+ {
+  "agent": "Feedback",
+  "kind": "decision",
+  "message": "v2 <- {'op': 'set_prior', 'brand': 'CrunchBite', 'media': 'Digital Video', 'roi_mean': 1.05, 'roi_sd': 0.122, 'source': 'geo-lift experiment'}",
+  "data": {},
+  "ts": 1796061643.3585951
+ },
+ {
+  "agent": "ModelEngine",
+  "kind": "tool",
+  "message": "GlowUp: hyper-parameters searched (6 media x 42 grid x 2 passes)",
+  "data": {},
+  "ts": 1796061646.9089527
+ },
+ {
+  "agent": "ModelEngine",
+  "kind": "tool",
+  "message": "SilkRoot: hyper-parameters searched (6 media x 42 grid x 2 passes)",
+  "data": {},
+  "ts": 1796061650.8181856
+ },
+ {
+  "agent": "ModelEngine",
+  "kind": "tool",
+  "message": "CrunchBite: hyper-parameters searched (6 media x 42 grid x 2 passes)",
+  "data": {},
+  "ts": 1796061654.9354875
+ },
+ {
+  "agent": "ModelEngine",
+  "kind": "tool",
+  "message": "PureSip: hyper-parameters searched (6 media x 42 grid x 2 passes)",
+  "data": {},
+  "ts": 1796061658.8569717
+ },
+ {
+  "agent": "ModelEngine",
+  "kind": "tool",
+  "message": "Pooled fit complete (3 empirical-Bayes iterations, 40 bootstrap draws)",
+  "data": {},
+  "ts": 1796061660.3857744
+ },
+ {
+  "agent": "Validator",
+  "kind": "plan",
+  "message": "Validate v2: fit, residuals, ROI guardrails, identifiability, uncertainty",
+  "data": {},
+  "ts": 1796061660.3858871
+ },
+ {
+  "agent": "Validator",
+  "kind": "finding",
+  "message": "[RED] ROI outside guardrail - GlowUp / Paid Search: ROI 5.20 still > 3.5 after demand control; pooled prior 4.33 inflated by sister brands -> set_prior",
+  "data": {},
+  "ts": 1796061660.4221828
+ },
+ {
+  "agent": "Validator",
+  "kind": "finding",
+  "message": "[RED] ROI outside guardrail - SilkRoot / Paid Search: ROI 4.38 still > 3.5 after demand control; pooled prior 4.33 inflated by sister brands -> set_prior",
+  "data": {},
+  "ts": 1796061660.422229
+ },
+ {
+  "agent": "Validator",
+  "kind": "finding",
+  "message": "[RED] ROI outside guardrail - CrunchBite / Paid Search: ROI 4.29 still > 3.5 after demand control; pooled prior 3.61 inflated by sister brands -> set_prior",
+  "data": {},
+  "ts": 1796061660.4222429
+ },
+ {
+  "agent": "Validator",
+  "kind": "finding",
+  "message": "[RED] ROI outside guardrail - PureSip / Paid Search: ROI 6.34 still > 3.5 after demand control; pooled prior 4.99 inflated by sister brands -> set_prior",
+  "data": {},
+  "ts": 1796061660.4222558
+ },
+ {
+  "agent": "Validator",
+  "kind": "finding",
+  "message": "[GREEN] Collinearity resolved - CrunchBite / TV + Digital Video: r=0.95; split anchored by experiment-calibrated prior -> none",
+  "data": {},
+  "ts": 1796061660.4241157
+ },
+ {
+  "agent": "Validator",
+  "kind": "result",
+  "message": "v2: 4 red, 0 amber flags; median R2 0.960, median OOS MAPE 2.2%",
+  "data": {},
+  "ts": 1796061660.425067
+ },
+ {
+  "agent": "Validator",
+  "kind": "hitl",
+  "message": "ASK: Apply 4 statistical fix(es) to v2?",
+  "data": {
+   "proposal": [
+    {
+     "brand": "GlowUp",
+     "media": "Paid Search",
+     "op": "set_prior",
+     "roi_mean": 2.0,
+     "roi_sd": 0.5,
+     "source": "validator: benchmark, un-pooled"
+    },
+    {
+     "brand": "SilkRoot",
+     "media": "Paid Search",
+     "op": "set_prior",
+     "roi_mean": 2.0,
+     "roi_sd": 0.5,
+     "source": "validator: benchmark, un-pooled"
+    },
+    {
+     "brand": "CrunchBite",
+     "media": "Paid Search",
+     "op": "set_prior",
+     "roi_mean": 2.0,
+     "roi_sd": 0.5,
+     "source": "validator: benchmark, un-pooled"
+    },
+    {
+     "brand": "PureSip",
+     "media": "Paid Search",
+     "op": "set_prior",
+     "roi_mean": 2.0,
+     "roi_sd": 0.5,
+     "source": "validator: benchmark, un-pooled"
+    }
+   ],
+   "answer": "approve"
+  },
+  "ts": 1796061660.425168
+ },
+ {
+  "agent": "Feedback",
+  "kind": "decision",
+  "message": "v3 <- {'brand': 'GlowUp', 'media': 'Paid Search', 'op': 'set_prior', 'roi_mean': 2.0, 'roi_sd': 0.5, 'source': 'validator: benchmark, un-pooled'}",
+  "data": {},
+  "ts": 1796061660.4252548
+ },
+ {
+  "agent": "Feedback",
+  "kind": "decision",
+  "message": "v3 <- {'brand': 'SilkRoot', 'media': 'Paid Search', 'op': 'set_prior', 'roi_mean': 2.0, 'roi_sd': 0.5, 'source': 'validator: benchmark, un-pooled'}",
+  "data": {},
+  "ts": 1796061660.4252613
+ },
+ {
+  "agent": "Feedback",
+  "kind": "decision",
+  "message": "v3 <- {'brand': 'CrunchBite', 'media': 'Paid Search', 'op': 'set_prior', 'roi_mean': 2.0, 'roi_sd': 0.5, 'source': 'validator: benchmark, un-pooled'}",
+  "data": {},
+  "ts": 1796061660.4252799
+ },
+ {
+  "agent": "Feedback",
+  "kind": "decision",
+  "message": "v3 <- {'brand': 'PureSip', 'media': 'Paid Search', 'op': 'set_prior', 'roi_mean': 2.0, 'roi_sd': 0.5, 'source': 'validator: benchmark, un-pooled'}",
+  "data": {},
+  "ts": 1796061660.4252841
+ },
+ {
+  "agent": "ModelEngine",
+  "kind": "tool",
+  "message": "GlowUp: hyper-parameters searched (6 media x 42 grid x 2 passes)",
+  "data": {},
+  "ts": 1796061664.3740056
+ },
+ {
+  "agent": "ModelEngine",
+  "kind": "tool",
+  "message": "SilkRoot: hyper-parameters searched (6 media x 42 grid x 2 passes)",
+  "data": {},
+  "ts": 1796061668.3908703
+ },
+ {
+  "agent": "ModelEngine",
+  "kind": "tool",
+  "message": "CrunchBite: hyper-parameters searched (6 media x 42 grid x 2 passes)",
+  "data": {},
+  "ts": 1796061672.3457468
+ },
+ {
+  "agent": "ModelEngine",
+  "kind": "tool",
+  "message": "PureSip: hyper-parameters searched (6 media x 42 grid x 2 passes)",
+  "data": {},
+  "ts": 1796061676.2963383
+ },
+ {
+  "agent": "ModelEngine",
+  "kind": "tool",
+  "message": "Pooled fit complete (3 empirical-Bayes iterations, 40 bootstrap draws)",
+  "data": {},
+  "ts": 1796061677.7882068
+ },
+ {
+  "agent": "Validator",
+  "kind": "plan",
+  "message": "Validate v3: fit, residuals, ROI guardrails, identifiability, uncertainty",
+  "data": {},
+  "ts": 1796061677.7882676
+ },
+ {
+  "agent": "Validator",
+  "kind": "finding",
+  "message": "[AMBER] Above benchmark - GlowUp / Paid Search: ROI 2.98 vs benchmark 2.0; residual demand-capture risk -> recommend_experiment",
+  "data": {},
+  "ts": 1796061677.824432
+ },
+ {
+  "agent": "Validator",
+  "kind": "finding",
+  "message": "[AMBER] Above benchmark - SilkRoot / Paid Search: ROI 2.57 vs benchmark 2.0; residual demand-capture risk -> recommend_experiment",
+  "data": {},
+  "ts": 1796061677.824474
+ },
+ {
+  "agent": "Validator",
+  "kind": "finding",
+  "message": "[AMBER] Above benchmark - PureSip / Paid Search: ROI 2.60 vs benchmark 2.0; residual demand-capture risk -> recommend_experiment",
+  "data": {},
+  "ts": 1796061677.824496
+ },
+ {
+  "agent": "Validator",
+  "kind": "finding",
+  "message": "[GREEN] Collinearity resolved - CrunchBite / TV + Digital Video: r=0.94; split anchored by experiment-calibrated prior -> none",
+  "data": {},
+  "ts": 1796061677.8261728
+ },
+ {
+  "agent": "Validator",
+  "kind": "result",
+  "message": "v3: 0 red, 3 amber flags; median R2 0.959, median OOS MAPE 2.2%",
+  "data": {},
+  "ts": 1796061677.8270962
+ },
+ {
+  "agent": "Orchestrator",
+  "kind": "decision",
+  "message": "v3 accepted: no red flags, remaining ambers handled downstream",
+  "data": {},
+  "ts": 1796061677.8271163
+ },
+ {
+  "agent": "Feedback",
+  "kind": "plan",
+  "message": "Interpret business feedback: \"SilkRoot TV ROI feels low, the brand team believes it should be 1.5.\"",
+  "data": {},
+  "ts": 1796061677.8271239
+ },
+ {
+  "agent": "Feedback",
+  "kind": "plan",
+  "message": "No experimental evidence for SilkRoot TV = 1.5; run sensitivity instead of overriding",
+  "data": {},
+  "ts": 1796061677.8271563
+ },
+ {
+  "agent": "Feedback",
+  "kind": "result",
+  "message": "Forcing prior 1.5: model lands at 1.35 (was 0.55), in-sample error +3.4%, OOS MAPE 2.3% -> 2.2%: data does not support it. Recommendation: keep v3; design a TV geo-test to settle it.",
+  "data": {},
+  "ts": 1796061677.905899
+ },
+ {
+  "agent": "Optimizer",
+  "kind": "tool",
+  "message": "Response curves fitted for 24 brand x media (max Hill-fit error 0.61%)",
+  "data": {},
+  "ts": 1796061677.9850092
+ },
+ {
+  "agent": "Optimizer",
+  "kind": "decision",
+  "message": "Risk-adjusted bound GlowUp/Paid Search: 0.8x-1.2x (above benchmark -> test before scaling)",
+  "data": {},
+  "ts": 1796061677.9850533
+ },
+ {
+  "agent": "Optimizer",
+  "kind": "decision",
+  "message": "Risk-adjusted bound SilkRoot/Paid Search: 0.8x-1.2x (above benchmark -> test before scaling)",
+  "data": {},
+  "ts": 1796061677.985059
+ },
+ {
+  "agent": "Optimizer",
+  "kind": "decision",
+  "message": "Risk-adjusted bound PureSip/Paid Search: 0.8x-1.2x (above benchmark -> test before scaling)",
+  "data": {},
+  "ts": 1796061677.9850624
+ },
+ {
+  "agent": "Optimizer",
+  "kind": "plan",
+  "message": "Run optimisation types: within-brand, portfolio, budget cut, revenue target, efficient frontier",
+  "data": {},
+  "ts": 1796061677.9850812
+ },
+ {
+  "agent": "Optimizer",
+  "kind": "result",
+  "message": "S1 Within-brand reallocation (budget-neutral): incremental revenue $106.0M -> $109.1M (+2.9%), ROI 1.40 -> 1.45",
+  "data": {},
+  "ts": 1796061678.026855
+ },
+ {
+  "agent": "Optimizer",
+  "kind": "result",
+  "message": "S2 Portfolio reallocation (brand budgets +/-25%): incremental revenue $106.0M -> $109.2M (+3.0%), ROI 1.40 -> 1.45",
+  "data": {},
+  "ts": 1796061678.0787828
+ },
+ {
+  "agent": "Optimizer",
+  "kind": "result",
+  "message": "S3 Budget cut -15% (minimise revenue loss): incremental revenue $106.0M -> $100.9M (-4.8%); pro-rata cut would give $90.1M",
+  "data": {},
+  "ts": 1796061678.1423275
+ },
+ {
+  "agent": "Optimizer",
+  "kind": "result",
+  "message": "S4 Same revenue, minimum spend: same incremental revenue for $70.8M vs $75.4M (-6.1% spend)",
+  "data": {},
+  "ts": 1796061678.1750183
+ },
+ {
+  "agent": "Optimizer",
+  "kind": "result",
+  "message": "S5 Portfolio reallocation, profit objective: incremental revenue $106.0M -> $108.8M (+2.6%), ROI 1.40 -> 1.44",
+  "data": {},
+  "ts": 1796061678.2182946
+ },
+ {
+  "agent": "Optimizer",
+  "kind": "result",
+  "message": "Efficient frontier computed at 9 budget levels (-30% .. +50%)",
+  "data": {},
+  "ts": 1796061678.7907197
+ },
+ {
+  "agent": "Insight",
+  "kind": "plan",
+  "message": "Q: Which media gives SilkRoot the best return, and where are we over-spending?",
+  "data": {},
+  "ts": 1796061678.805611
+ },
+ {
+  "agent": "Insight",
+  "kind": "tool",
+  "message": "plan -> roi_table({'brand': 'SilkRoot'})",
+  "data": {},
+  "ts": 1796061678.805921
+ },
+ {
+  "agent": "Insight",
+  "kind": "result",
+  "message": "SilkRoot: best ROI is Paid Search at $2.57 revenue per $1 (80% range 2.30-2.85). Weakest marginal return is TV: the next $1 returns $0.25 vs $0.55 on average, i.e. it is past its efficient point - first place to trim.",
+  "data": {},
+  "ts": 1796061678.808931
+ },
+ {
+  "agent": "Insight",
+  "kind": "plan",
+  "message": "Q: Why did PureSip E-Commerce revenue change in Q2 2025 vs Q2 2024?",
+  "data": {},
+  "ts": 1796061678.80896
+ },
+ {
+  "agent": "Insight",
+  "kind": "tool",
+  "message": "plan -> explain_change({'brand': 'PureSip', 'channel': 'E-Commerce', 'period_a': '2024Q2', 'period_b': '2025Q2'})",
+  "data": {},
+  "ts": 1796061678.8089943
+ },
+ {
+  "agent": "Insight",
+  "kind": "result",
+  "message": "PureSip E-Commerce revenue moved +1.2% (2024Q2 $4.87M -> 2025Q2 $4.93M). Top drivers: Base (trend+seasonality) +0.31M; Organic demand -0.19M; TV -0.08M. Unexplained residual +0.00M.",
+  "data": {},
+  "ts": 1796061678.8150322
+ },
+ {
+  "agent": "Insight",
+  "kind": "plan",
+  "message": "Q: What happens if we cut CrunchBite TV by 20% and move it to Digital Video?",
+  "data": {},
+  "ts": 1796061678.8150523
+ },
+ {
+  "agent": "Insight",
+  "kind": "tool",
+  "message": "plan -> what_if({'brand': 'CrunchBite', 'changes': {'TV': -20.0, '__reallocate_to__': 'Digital Video'}})",
+  "data": {},
+  "ts": 1796061678.8150842
+ },
+ {
+  "agent": "Insight",
+  "kind": "result",
+  "message": "CrunchBite: TV -20% with freed budget moved to Digital Video changes next-year incremental revenue by -$0.97M (-0.9% of portfolio media revenue) at the same spend. Marginal ROI of Digital Video is 0.43 vs 0.70 for TV, so the move destroys value - recommend against it.",
+  "data": {},
+  "ts": 1796061678.8164968
+ },
+ {
+  "agent": "Insight",
+  "kind": "plan",
+  "message": "Q: If my total budget is cut by 10%, where should I take the money from?",
+  "data": {},
+  "ts": 1796061678.8165164
+ },
+ {
+  "agent": "Insight",
+  "kind": "tool",
+  "message": "plan -> optimize({'mode': 'budget_change', 'budget_change_pct': -10.0})",
+  "data": {},
+  "ts": 1796061678.8165438
+ },
+ {
+  "agent": "Insight",
+  "kind": "result",
+  "message": "With a -10% budget, the optimiser takes money from OOH ($4.3M), TV ($3.2M), Social ($2.4M) and protects Paid Search, Retail Media. Incremental revenue falls 2.1%, versus about 10% for a pro-rata cut.",
+  "data": {},
+  "ts": 1796061678.870259
+ },
+ {
+  "agent": "Insight",
+  "kind": "plan",
+  "message": "Q: How much of GlowUp's 2025 revenue is driven by media vs base?",
+  "data": {},
+  "ts": 1796061678.8702834
+ },
+ {
+  "agent": "Insight",
+  "kind": "tool",
+  "message": "plan -> decomposition({'brand': 'GlowUp', 'year': 2025})",
+  "data": {},
+  "ts": 1796061678.8703148
+ },
+ {
+  "agent": "Insight",
+  "kind": "result",
+  "message": "GlowUp 2025: media drives 23.2% of revenue ($31.6M); largest media driver is TV (6.7%). Base demand is 80.0%; promotions add 3.7%.",
+  "data": {},
+  "ts": 1796061678.8734574
+ },
+ {
+  "agent": "Insight",
+  "kind": "plan",
+  "message": "Q: How confident are we in the Paid Search ROI for GlowUp?",
+  "data": {},
+  "ts": 1796061678.8734775
+ },
+ {
+  "agent": "Insight",
+  "kind": "tool",
+  "message": "plan -> confidence({'brand': 'GlowUp', 'media': 'Paid Search'})",
+  "data": {},
+  "ts": 1796061678.8734987
+ },
+ {
+  "agent": "Insight",
+  "kind": "result",
+  "message": "GlowUp Paid Search: ROI 2.98 (80% range 2.75-3.21); prior 2.00 from 'validator: benchmark, un-pooled'. Version history: v1 10.46 -> v2 5.20 -> v3 2.98. Moderate confidence: estimate depends on the demand-proxy control; validator recommends a geo hold-out test before scaling spend beyond +20% (optimiser already caps it).",
+  "data": {},
+  "ts": 1796061678.8748882
+ }
+]

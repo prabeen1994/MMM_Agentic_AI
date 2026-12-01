@@ -1,0 +1,467 @@
+[
+ {
+  "question": "Which media gives SilkRoot the best return, and where are we over-spending?",
+  "tool": "roi_table",
+  "args": {
+   "brand": "SilkRoot",
+   "media": null
+  },
+  "answer": "SilkRoot: best ROI is Paid Search at $2.57 revenue per $1 (80% range 2.30-2.85). Weakest marginal return is TV: the next $1 returns $0.25 vs $0.55 on average, i.e. it is past its efficient point - first place to trim.",
+  "evidence": [
+   {
+    "brand": "SilkRoot",
+    "media": "Paid Search",
+    "spend": 3299999.97,
+    "roi": 2.57,
+    "p10": 2.3,
+    "p90": 2.85,
+    "mroi": 1.56
+   },
+   {
+    "brand": "SilkRoot",
+    "media": "Retail Media",
+    "spend": 5608660.2,
+    "roi": 1.86,
+    "p10": 1.61,
+    "p90": 2.11,
+    "mroi": 1.17
+   },
+   {
+    "brand": "SilkRoot",
+    "media": "Digital Video",
+    "spend": 7260000.05,
+    "roi": 1.83,
+    "p10": 1.71,
+    "p90": 1.96,
+    "mroi": 0.88
+   },
+   {
+    "brand": "SilkRoot",
+    "media": "Social",
+    "spend": 8579999.81,
+    "roi": 1.25,
+    "p10": 0.91,
+    "p90": 1.59,
+    "mroi": 0.58
+   },
+   {
+    "brand": "SilkRoot",
+    "media": "TV",
+    "spend": 6600082.79,
+    "roi": 0.55,
+    "p10": 0.33,
+    "p90": 0.78,
+    "mroi": 0.25
+   },
+   {
+    "brand": "SilkRoot",
+    "media": "OOH",
+    "spend": 1650050.0,
+    "roi": 0.48,
+    "p10": 0.3,
+    "p90": 0.66,
+    "mroi": 0.28
+   }
+  ]
+ },
+ {
+  "question": "Why did PureSip E-Commerce revenue change in Q2 2025 vs Q2 2024?",
+  "tool": "explain_change",
+  "args": {
+   "brand": "PureSip",
+   "channel": "E-Commerce",
+   "period_a": "2024Q2",
+   "period_b": "2025Q2"
+  },
+  "answer": "PureSip E-Commerce revenue moved +1.2% (2024Q2 $4.87M -> 2025Q2 $4.93M). Top drivers: Base (trend+seasonality) +0.31M; Organic demand -0.19M; TV -0.08M. Unexplained residual +0.00M.",
+  "evidence": {
+   "Base (trend+seasonality)": 0.311,
+   "Organic demand": -0.192,
+   "TV": -0.077,
+   "Paid Search": -0.052,
+   "OOH": 0.039,
+   "Promotions": 0.028,
+   "Digital Video": -0.024,
+   "Social": 0.024,
+   "Distribution": 0.022,
+   "Retail Media": -0.017,
+   "Price": -0.003,
+   "Events": 0.0
+  }
+ },
+ {
+  "question": "What happens if we cut CrunchBite TV by 20% and move it to Digital Video?",
+  "tool": "what_if",
+  "args": {
+   "brand": "CrunchBite",
+   "changes": {
+    "TV": -20.0,
+    "__reallocate_to__": "Digital Video"
+   }
+  },
+  "answer": "CrunchBite: TV -20% with freed budget moved to Digital Video changes next-year incremental revenue by -$0.97M (-0.9% of portfolio media revenue) at the same spend. Marginal ROI of Digital Video is 0.43 vs 0.70 for TV, so the move destroys value - recommend against it.",
+  "evidence": [
+   {
+    "media": "TV",
+    "spend_current": 11221980.0,
+    "spend_optimal": 8977584.0,
+    "rev_current": 14708085.0,
+    "rev_optimal": 12992236.0
+   },
+   {
+    "media": "Digital Video",
+    "spend_current": 3903922.0,
+    "spend_optimal": 6148318.0,
+    "rev_current": 4275669.0,
+    "rev_optimal": 5017384.0
+   },
+   {
+    "media": "Social",
+    "spend_current": 3163508.0,
+    "spend_optimal": 3163508.0,
+    "rev_current": 3377232.0,
+    "rev_optimal": 3377232.0
+   },
+   {
+    "media": "Paid Search",
+    "spend_current": 1160673.0,
+    "spend_optimal": 1160673.0,
+    "rev_current": 3045996.0,
+    "rev_optimal": 3045996.0
+   },
+   {
+    "media": "Retail Media",
+    "spend_current": 2056562.0,
+    "spend_optimal": 2056562.0,
+    "rev_current": 3927441.0,
+    "rev_optimal": 3927441.0
+   },
+   {
+    "media": "OOH",
+    "spend_current": 3247210.0,
+    "spend_optimal": 3247210.0,
+    "rev_current": 3135547.0,
+    "rev_optimal": 3135547.0
+   }
+  ]
+ },
+ {
+  "question": "If my total budget is cut by 10%, where should I take the money from?",
+  "tool": "optimize",
+  "args": {
+   "mode": "budget_change",
+   "budget_change_pct": -10.0,
+   "brand": null
+  },
+  "answer": "With a -10% budget, the optimiser takes money from OOH ($4.3M), TV ($3.2M), Social ($2.4M) and protects Paid Search, Retail Media. Incremental revenue falls 2.1%, versus about 10% for a pro-rata cut.",
+  "evidence": [
+   {
+    "brand": "GlowUp",
+    "media": "TV",
+    "spend_current": 7997581.0,
+    "spend_optimal": 7429510.0,
+    "change_pct": -0.0,
+    "rev_current": 8773659.0,
+    "rev_optimal": 8357572.0,
+    "mroi_current": 1.0,
+    "mroi_optimal": 1.0
+   },
+   {
+    "brand": "GlowUp",
+    "media": "Digital Video",
+    "spend_current": 3713289.0,
+    "spend_optimal": 3366300.0,
+    "change_pct": -0.0,
+    "rev_current": 5665396.0,
+    "rev_optimal": 5417552.0,
+    "mroi_current": 1.0,
+    "mroi_optimal": 1.0
+   },
+   {
+    "brand": "GlowUp",
+    "media": "Social",
+    "spend_current": 3209056.0,
+    "spend_optimal": 2853539.0,
+    "change_pct": -0.0,
+    "rev_current": 3944017.0,
+    "rev_optimal": 3690363.0,
+    "mroi_current": 1.0,
+    "mroi_optimal": 1.0
+   },
+   {
+    "brand": "GlowUp",
+    "media": "Paid Search",
+    "spend_current": 1705784.0,
+    "spend_optimal": 2046941.0,
+    "change_pct": 0.0,
+    "rev_current": 5274035.0,
+    "rev_optimal": 5865611.0,
+    "mroi_current": 2.0,
+    "mroi_optimal": 2.0
+   },
+   {
+    "brand": "GlowUp",
+    "media": "Retail Media",
+    "spend_current": 2480017.0,
+    "spend_optimal": 3149852.0,
+    "change_pct": 0.0,
+    "rev_current": 6005171.0,
+    "rev_optimal": 6585338.0,
+    "mroi_current": 1.0,
+    "mroi_optimal": 1.0
+   },
+   {
+    "brand": "GlowUp",
+    "media": "OOH",
+    "spend_current": 1888750.0,
+    "spend_optimal": 944375.0,
+    "change_pct": -0.0,
+    "rev_current": 1915956.0,
+    "rev_optimal": 1463412.0,
+    "mroi_current": 0.0,
+    "mroi_optimal": 1.0
+   },
+   {
+    "brand": "SilkRoot",
+    "media": "TV",
+    "spend_current": 2057889.0,
+    "spend_optimal": 1028944.0,
+    "change_pct": -0.0,
+    "rev_current": 1186653.0,
+    "rev_optimal": 827973.0,
+    "mroi_current": 0.0,
+    "mroi_optimal": 0.0
+   },
+   {
+    "brand": "SilkRoot",
+    "media": "Digital Video",
+    "spend_current": 2329164.0,
+    "spend_optimal": 2692153.0,
+    "change_pct": 0.0,
+    "rev_current": 4540089.0,
+    "rev_optimal": 4834199.0,
+    "mroi_current": 1.0,
+    "mroi_optimal": 1.0
+   },
+   {
+    "brand": "SilkRoot",
+    "media": "Social",
+    "spend_current": 3035804.0,
+    "spend_optimal": 2333676.0,
+    "change_pct": -0.0,
+    "rev_current": 3769846.0,
+    "rev_optimal": 3307276.0,
+    "mroi_current": 1.0,
+    "mroi_optimal": 1.0
+   },
+   {
+    "brand": "SilkRoot",
+    "media": "Paid Search",
+    "spend_current": 1113131.0,
+    "spend_optimal": 1335758.0,
+    "change_pct": 0.0,
+    "rev_current": 2917308.0,
+    "rev_optimal": 3238673.0,
+    "mroi_current": 2.0,
+    "mroi_optimal": 1.0
+   },
+   {
+    "brand": "SilkRoot",
+    "media": "Retail Media",
+    "spend_current": 1886784.0,
+    "spend_optimal": 3018854.0,
+    "change_pct": 1.0,
+    "rev_current": 3591208.0,
+    "rev_optimal": 4675501.0,
+    "mroi_current": 1.0,
+    "mroi_optimal": 1.0
+   },
+   {
+    "brand": "SilkRoot",
+    "media": "OOH",
+    "spend_current": 622340.0,
+    "spend_optimal": 311170.0,
+    "change_pct": -0.0,
+    "rev_current": 309054.0,
+    "rev_optimal": 200084.0,
+    "mroi_current": 0.0,
+    "mroi_optimal": 0.0
+   },
+   {
+    "brand": "CrunchBite",
+    "media": "TV",
+    "spend_current": 11221980.0,
+    "spend_optimal": 10311139.0,
+    "change_pct": -0.0,
+    "rev_current": 14708085.0,
+    "rev_optimal": 14049171.0,
+    "mroi_current": 1.0,
+    "mroi_optimal": 1.0
+   },
+   {
+    "brand": "CrunchBite",
+    "media": "Digital Video",
+    "spend_current": 3903922.0,
+    "spend_optimal": 2241794.0,
+    "change_pct": -0.0,
+    "rev_current": 4275669.0,
+    "rev_optimal": 3330768.0,
+    "mroi_current": 0.0,
+    "mroi_optimal": 1.0
+   },
+   {
+    "brand": "CrunchBite",
+    "media": "Social",
+    "spend_current": 3163508.0,
+    "spend_optimal": 2260989.0,
+    "change_pct": -0.0,
+    "rev_current": 3377232.0,
+    "rev_optimal": 2789616.0,
+    "mroi_current": 1.0,
+    "mroi_optimal": 1.0
+   },
+   {
+    "brand": "CrunchBite",
+    "media": "Paid Search",
+    "spend_current": 1160673.0,
+    "spend_optimal": 1857076.0,
+    "change_pct": 1.0,
+    "rev_current": 3045996.0,
+    "rev_optimal": 3972749.0,
+    "mroi_current": 2.0,
+    "mroi_optimal": 1.0
+   },
+   {
+    "brand": "CrunchBite",
+    "media": "Retail Media",
+    "spend_current": 2056562.0,
+    "spend_optimal": 2478355.0,
+    "change_pct": 0.0,
+    "rev_current": 3927441.0,
+    "rev_optimal": 4276732.0,
+    "mroi_current": 1.0,
+    "mroi_optimal": 1.0
+   },
+   {
+    "brand": "CrunchBite",
+    "media": "OOH",
+    "spend_current": 3247210.0,
+    "spend_optimal": 1623605.0,
+    "change_pct": -0.0,
+    "rev_current": 3135547.0,
+    "rev_optimal": 2298900.0,
+    "mroi_current": 0.0,
+    "mroi_optimal": 1.0
+   },
+   {
+    "brand": "PureSip",
+    "media": "TV",
+    "spend_current": 7256310.0,
+    "spend_optimal": 6570474.0,
+    "change_pct": -0.0,
+    "rev_current": 9660827.0,
+    "rev_optimal": 9168642.0,
+    "mroi_current": 1.0,
+    "mroi_optimal": 1.0
+   },
+   {
+    "brand": "PureSip",
+    "media": "Digital Video",
+    "spend_current": 3258789.0,
+    "spend_optimal": 3400713.0,
+    "change_pct": 0.0,
+    "rev_current": 4024926.0,
+    "rev_optimal": 4133017.0,
+    "mroi_current": 1.0,
+    "mroi_optimal": 1.0
+   },
+   {
+    "brand": "PureSip",
+    "media": "Social",
+    "spend_current": 2524576.0,
+    "spend_optimal": 2051604.0,
+    "change_pct": -0.0,
+    "rev_current": 2655571.0,
+    "rev_optimal": 2326093.0,
+    "mroi_current": 1.0,
+    "mroi_optimal": 1.0
+   },
+   {
+    "brand": "PureSip",
+    "media": "Paid Search",
+    "spend_current": 1017318.0,
+    "spend_optimal": 1220782.0,
+    "change_pct": 0.0,
+    "rev_current": 2753330.0,
+    "rev_optimal": 3066700.0,
+    "mroi_current": 2.0,
+    "mroi_optimal": 1.0
+   },
+   {
+    "brand": "PureSip",
+    "media": "Retail Media",
+    "spend_current": 1754848.0,
+    "spend_optimal": 1934416.0,
+    "change_pct": 0.0,
+    "rev_current": 3643290.0,
+    "rev_optimal": 3785984.0,
+    "mroi_current": 1.0,
+    "mroi_optimal": 1.0
+   },
+   {
+    "brand": "PureSip",
+    "media": "OOH",
+    "spend_current": 2821400.0,
+    "spend_optimal": 1421998.0,
+    "change_pct": -0.0,
+    "rev_current": 2872198.0,
+    "rev_optimal": 2137269.0,
+    "mroi_current": 0.0,
+    "mroi_optimal": 1.0
+   }
+  ]
+ },
+ {
+  "question": "How much of GlowUp's 2025 revenue is driven by media vs base?",
+  "tool": "decomposition",
+  "args": {
+   "brand": "GlowUp",
+   "channel": null,
+   "year": 2025
+  },
+  "answer": "GlowUp 2025: media drives 23.2% of revenue ($31.6M); largest media driver is TV (6.7%). Base demand is 80.0%; promotions add 3.7%.",
+  "evidence": {
+   "Base (trend+seasonality)": 109.14,
+   "Price": -9.58,
+   "Promotions": 5.11,
+   "Distribution": 0.21,
+   "Organic demand": -0.21,
+   "Events": 0.0,
+   "TV": 9.08,
+   "Digital Video": 5.65,
+   "Social": 3.88,
+   "Paid Search": 5.2,
+   "Retail Media": 5.92,
+   "OOH": 1.86
+  }
+ },
+ {
+  "question": "How confident are we in the Paid Search ROI for GlowUp?",
+  "tool": "confidence",
+  "args": {
+   "brand": "GlowUp",
+   "media": "Paid Search"
+  },
+  "answer": "GlowUp Paid Search: ROI 2.98 (80% range 2.75-3.21); prior 2.00 from 'validator: benchmark, un-pooled'. Version history: v1 10.46 -> v2 5.20 -> v3 2.98. Moderate confidence: estimate depends on the demand-proxy control; validator recommends a geo hold-out test before scaling spend beyond +20% (optimiser already caps it).",
+  "evidence": {
+   "history": {
+    "v1": 10.459006503429956,
+    "v2": 5.196708747954734,
+    "v3": 2.979067317272283
+   },
+   "roi": 2.979067317272283,
+   "p10": 2.751664855642299,
+   "p90": 3.2064697789022665
+  }
+ }
+]
